@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Le carburant du coureur · Team Trail 7C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f6f5f1;--card:#fff;--ink:#14181c;--ink2:#38414a;--muted:#6b747c;--rule:#d9d5cc;--rule2:#e9e6df;
+  --accent:#b4431a;--accent-soft:#f6e9e2;
+  --z1:#2f6f8a;--z2:#2e7d5b;--z3:#c08a2a;--z4:#a93226;
+  --fat:#c9a227;--carb:#c4652a;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;font-feature-settings:"ss01","cv11";}
+.wrap{max-width:70rem;margin-inline:auto;padding:28px max(20px,env(safe-area-inset-right,0px)) 80px max(20px,env(safe-area-inset-left,0px));}
+p{margin:0;}
+a{color:var(--accent);text-underline-offset:3px;}
+svg{display:block;max-width:100%;height:auto;}
+svg text{font-family:var(--mono);}
+
+/* typographie */
+.kicker,.label,.figcap,.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:10px;}
+.top a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);}
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--rule);display:grid;gap:18px;}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.98;letter-spacing:-.02em;margin:0;}
+.hero .dek{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.4;color:var(--ink2);max-width:36em;}
+.byline{display:flex;flex-wrap:wrap;gap:6px 18px;}
+
+.motto{padding:40px 0;border-bottom:1px solid var(--rule);display:grid;gap:20px;}
+.motto-words{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-family:var(--serif);font-size:clamp(1.7rem,5.2vw,2.9rem);font-weight:500;line-height:1.1;letter-spacing:-.01em;}
+.motto-words i{font-style:normal;color:var(--rule);font-weight:400;}
+.motto-words b{font-weight:500;color:var(--accent);}
+.motto p{max-width:40em;color:var(--ink2);font-size:17px;}
+
+section.sec{padding:56px 0 8px;display:grid;gap:22px;}
+.sec-h{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;}
+.sec-h .num{font-family:var(--mono);font-size:13px;color:var(--accent);}
+.sec-h h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,4.2vw,2.4rem);line-height:1.08;letter-spacing:-.01em;margin:0;}
+.sec-h .kicker{grid-column:2;}
+.lead{max-width:40em;color:var(--ink2);font-size:17px;}
+.lead b{color:var(--ink);font-weight:600;}
+
+figure{margin:0;display:grid;gap:10px;}
+.plate{background:var(--card);border:1px solid var(--rule);padding:18px;}
+.figcap{display:flex;gap:10px;}
+.figcap b{color:var(--ink);font-weight:500;white-space:nowrap;}
+.figcap span{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:13px;}
+
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.cells>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 18px;background:var(--card);display:grid;gap:6px;align-content:start;}
+.cells .label{color:var(--muted);}
+.cells .t{font-family:var(--serif);font-size:1.3rem;font-weight:500;line-height:1.15;}
+.cells p{font-size:14.5px;color:var(--ink2);}
+.cells .alert{background:#fbf6f1;}
+.cells .alert .label{color:var(--accent);}
+
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 16px;max-width:44em;display:grid;gap:4px;}
+.note p{font-size:14.5px;color:var(--ink2);}
+.small{font-size:13px;color:var(--muted);max-width:44em;}
+
+/* cycle */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.steps>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card);padding:16px;display:grid;gap:6px;align-content:start;}
+.steps .n{font-family:var(--mono);font-size:12px;color:var(--accent);}
+.steps b{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1;}
+.steps p{font-size:14px;color:var(--ink2);}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.multiples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.multiples>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card);padding:16px;display:grid;gap:8px;align-content:start;}
+.multiples h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:0;line-height:1.1;}
+.multiples p{font-size:14px;color:var(--ink2);}
+
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-left:1px solid var(--rule);}
+.ladder>div{border-right:1px solid var(--rule);border-top:3px solid var(--c);background:var(--card);padding:14px;display:grid;gap:6px;align-content:start;border-bottom:1px solid var(--rule);}
+.ladder b{font-family:var(--serif);font-weight:500;font-size:1.2rem;line-height:1.1;}
+.ladder p{font-size:13.5px;color:var(--ink2);}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* voiture */
+.car .pt{transition:opacity .2s;}
+.car .pt *{transition:fill .2s,stroke .2s;}
+.car .co{transition:opacity .2s;}
+.car .co circle{fill:#fff;stroke:var(--ink);stroke-width:1;transition:fill .2s,stroke .2s;}
+.car .co text{fill:var(--ink);font-size:9px;font-weight:500;text-anchor:middle;}
+.car .co line{stroke:var(--ink);stroke-width:.75;}
+.car.sel .pt{opacity:.28;}
+.car.sel .co{opacity:.35;}
+.car.sel .pt.on{opacity:1;}
+.car.sel .pt.on .f{fill:var(--accent)!important;stroke:var(--accent)!important;}
+.car.sel .pt.on .s{stroke:var(--accent)!important;}
+.car.sel .co.on{opacity:1;}
+.car.sel .co.on circle{fill:var(--accent);stroke:var(--accent);}
+.car.sel .co.on text{fill:#fff;}
+.car.sel .co.on line{stroke:var(--accent);stroke-width:1;}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin:0;padding:0;list-style:none;}
+.parts li{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card);padding:14px 16px;display:grid;grid-template-columns:2.2rem 1fr;gap:0 10px;}
+.parts .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:4px;}
+.parts b{font-family:var(--serif);font-weight:500;font-size:1.15rem;line-height:1.2;display:block;}
+.parts em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin:2px 0 4px;}
+.parts span{font-size:14px;color:var(--ink2);display:block;line-height:1.5;}
+
+/* labo */
+.lab{background:var(--card);border:1px solid var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr);height:min(620px,74svh);}
+.lab-l{display:grid;gap:0;border-bottom:1px solid var(--rule);min-width:0;}
+.lab-bar{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid var(--rule);}
+.carslot{padding:10px 12px 4px;}
+.seg{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rule);overscroll-behavior-x:contain;}
+.seg::-webkit-scrollbar{display:none;}
+.seg button{flex:none;font:inherit;font-size:13px;font-weight:500;background:transparent;color:var(--ink2);border:0;border-right:1px solid var(--rule);padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.seg button i{width:8px;height:8px;background:var(--c);}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.dwrap{position:relative;min-height:0;}
+.detail{height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 16px 40px;display:grid;gap:16px;align-content:start;}
+.detail:focus{outline:none;}
+.d-h{display:grid;gap:2px;}
+.d-h .label{color:var(--c);}
+.d-h h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1;margin:0;}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.plist li{display:grid;grid-template-columns:2rem 1fr;gap:0 8px;padding:10px 0;border-bottom:1px solid var(--rule);}
+.plist .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px;}
+.plist b{font-weight:600;font-size:14.5px;}
+.plist b em{font-style:normal;font-weight:400;color:var(--muted);}
+.plist span{display:block;font-size:14px;color:var(--ink2);}
+.dl{display:grid;gap:10px;margin:0;}
+.dl div{display:grid;gap:2px;}
+.dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.dl dd{margin:0;font-size:14.5px;}
+.dl .cond dt{color:var(--accent);}
+.more{position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff 50%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);transition:opacity .2s;}
+.more.off{opacity:0;}
+@media(min-width:900px){
+  .lab{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(560px,calc(100vh - 80px));}
+  .lab-l{border-bottom:0;border-right:1px solid var(--rule);align-content:start;}
+  .seg{flex-wrap:wrap;overflow:visible;}
+  .seg button{border-bottom:1px solid var(--rule);}
+}
+
+/* tableau récap */
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);font-size:14.5px;}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:10px 14px;border-bottom:1px solid var(--ink);}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2);}
+.tbl td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+.tbl td:first-child i{display:inline-block;width:8px;height:8px;background:var(--c);margin-right:8px;vertical-align:1px;}
+@media(max-width:640px){
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%;}
+  .tbl thead{display:none;}
+  .tbl tr{padding:10px 14px;border-bottom:1px solid var(--rule);}
+  .tbl td{border:0;padding:1px 0;}
+  .tbl td:nth-child(2)::before,.tbl td:nth-child(3)::before{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px;}
+  .tbl td:nth-child(2)::before{content:"Améliore";}
+  .tbl td:nth-child(3)::before{content:"Délai";}
+}
+
+/* carburant */
+.tank-bars{display:grid;gap:14px;}
+.tb{display:grid;gap:5px;}
+.tb .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.tb .row b{font-family:var(--serif);font-weight:500;font-size:1.15rem;}
+.tb .bar{height:10px;background:var(--rule2);}
+.tb .bar div{height:100%;}
+.zsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);}
+.zsel button{font:inherit;font-size:13px;font-weight:500;background:var(--card);border:0;border-right:1px solid var(--rule);border-top:3px solid var(--c);padding:9px 4px;cursor:pointer;color:var(--ink2);}
+.zsel button:last-child{border-right:0;}
+.zsel button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.mix{display:flex;height:22px;}
+.mix div{transition:flex-basis .35s;}
+.mixleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:11.5px;color:var(--ink2);}
+.mixleg span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--c);vertical-align:0;}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;}
+.chk input{width:18px;height:18px;accent-color:var(--ink);}
+
+/* fibres */
+.recr{width:100%;border-collapse:collapse;font-size:13.5px;}
+.recr th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400;padding:4px;text-align:center;}
+.recr th:first-child{text-align:left;}
+.recr td{padding:4px;}
+.recr td:first-child{font-weight:500;white-space:nowrap;padding-right:10px;}
+.recr i{display:block;height:12px;background:var(--rule2);}
+.recr i.y{background:var(--c);}
+
+.mito{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.mito>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card);padding:16px;display:grid;justify-items:center;gap:8px;text-align:center;}
+.mito b{font-family:var(--serif);font-weight:500;font-size:1.15rem;}
+.mito p{font-size:13.5px;color:var(--ink2);}
+
+.myths{border-top:1px solid var(--ink);}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--rule);}
+.myth q{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.3;quotes:"« " " »";}
+.myth .v{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);align-self:start;padding-top:6px;}
+.myth p{grid-column:1/-1;font-size:14.5px;color:var(--ink2);max-width:44em;}
+
+.refs{border-top:1px solid var(--ink);padding-top:14px;display:grid;gap:10px;}
+.refs ol{margin:0;padding-left:1.4rem;display:grid;gap:4px;font-size:13.5px;color:var(--ink2);}
+.refs li::marker{font-family:var(--mono);font-size:11px;color:var(--muted);}
+footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+
+/* === v2 : séparation et couleur === */
+section.sec{padding:52px 0 44px;}
+section.sec.alt{background:#ece8de;box-shadow:0 0 0 100vmax #ece8de;clip-path:inset(0 -100vmax);}
+.sec-h{border-top:3px solid var(--ink);padding-top:16px;}
+.sec-h .num{background:var(--accent);color:#fff;padding:3px 7px 2px;font-size:12px;align-self:center;}
+.motto{background:#f2e3d9;box-shadow:0 0 0 100vmax #f2e3d9;clip-path:inset(0 -100vmax);border-bottom:0;padding:40px 0;}
+.motto p{color:#4a3a30;}
+.hero{border-bottom:0;}
+.cells .label{color:var(--accent);}
+.cells .alert{background:#f8ece5;}
+.note{background:#e3edf1;border-left:3px solid var(--z1);padding:14px 18px;}
+.note .label{color:var(--z1);}
+.note p{color:#26343c;}
+.steps .n,.parts .n,.plist .n{color:var(--accent);font-weight:500;}
+.hintline{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--accent);}
+.refs{border-top:3px solid var(--ink);}
+@media(max-width:640px){section.sec{padding:44px 0 36px;gap:18px;}}
+
+/* === abécédaire === */
+.toc{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule);background:var(--card);}
+.toc span{flex:1 1 auto;text-align:center;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:10px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:-1px;white-space:nowrap;}
+.toc span i{display:inline-block;width:8px;height:8px;background:var(--c);margin-right:7px;vertical-align:1px;}
+/* spectre */
+.spec{display:grid;gap:0;min-width:0;}
+.sp-row{display:grid;grid-template-columns:7.5rem 40fr 27fr 21fr 12fr;border-bottom:1px solid var(--rule2);}
+.sp-row>div{padding:8px 8px;font-size:13.5px;line-height:1.3;min-width:0;}
+.sp-row .h{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-left:0;}
+.sp-band>div:not(.h){color:#fff;font-weight:600;font-size:13.5px;padding:12px 8px;}
+.sp-marks{position:relative;height:56px;margin-left:7.5rem;}
+.sp-marks div{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;display:grid;justify-items:center;gap:1px;width:11rem;}
+.sp-marks span{white-space:nowrap;}
+.sp-marks b{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1;}
+.sp-marks span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;}
+.sp-marks .sh{display:none;}
+@media(max-width:900px){.sp-marks .lg{display:none;}.sp-marks .sh{display:block;}}
+.sp-marks i{width:1px;height:10px;background:var(--ink);margin-top:3px;}
+.gz-row{position:relative;height:22px;margin-left:7.5rem;}
+.gz-row i{position:absolute;left:40%;width:13%;top:4px;height:6px;background:repeating-linear-gradient(45deg,#9aa1a8 0 2px,transparent 2px 5px);}
+.gz-row span{position:absolute;left:54%;top:0;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+figure,figure>*,.plate{min-width:0;}
+.spec-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+@media(max-width:760px){
+  .plate:has(.spec){padding:14px 12px;}
+  .sp-marks{margin-left:0;height:62px;}
+  .sp-marks div{width:4.2rem!important;}
+  .sp-marks .lg{display:none;}
+  .sp-marks .sh{display:block;}
+  .sp-marks b{font-size:1.1rem;}
+  .sp-marks span{font-size:8.5px;}
+  .gz-row{margin-left:0;}
+  .gz-row span{font-size:8.5px;}
+  .sp-band{grid-template-columns:40fr 27fr 21fr 12fr;}
+  .sp-band .h{display:none;}
+  .sp-band>div:not(.h){padding:10px 4px;font-size:12px;}
+  .sp-row:not(.sp-band){grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px;}
+  .sp-row .h{grid-column:1/-1;padding:12px 0 4px;}
+  .sp-row>div{padding:4px 2px 10px;font-size:12.5px;}
+  .sp-row.r1>div:nth-child(2){border-top:3px solid var(--z1);}
+  .sp-row.r1>div:nth-child(3){border-top:3px solid var(--z2);}
+  .sp-row.r1>div:nth-child(4){border-top:3px solid var(--z3);}
+  .sp-row.r1>div:nth-child(5){border-top:3px solid var(--z4);}
+  .sp-row.r1>div:not(.h){padding-top:6px;}
+}
+/* fiches */
+.entries{border-top:1px solid var(--ink);}
+.entry{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,15rem);gap:16px 28px;padding:26px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px;}
+.entry .nm{display:grid;gap:6px;align-content:start;}
+.entry .zl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;gap:7px;}
+.entry .zl::before{content:"";width:9px;height:9px;background:var(--c);}
+.entry h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1;margin:0;}
+.entry .tx{display:grid;gap:12px;}
+.entry .tx p{font-size:15px;color:var(--ink2);}
+.entry .k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px;}
+.entry ul{margin:0;padding-left:1.1rem;font-size:15px;color:var(--ink2);display:grid;gap:2px;}
+.entry ul li::marker{color:var(--accent);}
+.spec-t{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--c);align-self:start;}
+.spec-t div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--rule2);font-size:13.5px;}
+.spec-t div:last-child{border-bottom:0;}
+.spec-t small{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px;}
+.spec-t b{font-weight:600;text-align:right;}
+.spec-t em{font-style:normal;color:var(--muted);text-align:right;}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:3px 7px;justify-self:start;}
+@media(max-width:860px){.entry{grid-template-columns:minmax(0,1fr);gap:14px;}}
+/* mélange */
+.dist{display:grid;gap:5px;}
+.dist .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.dist .row b{font-family:var(--serif);font-weight:500;font-size:1.15rem;}
+.dbar{display:flex;height:24px;}
+.dbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:11px;}
+.leg{display:grid;gap:3px;font-size:13.5px;color:var(--ink2);}
+.leg span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--c);vertical-align:0;}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:18px;}
+.two .plate{display:grid;gap:14px;align-content:start;}
+.two h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:0;line-height:1.1;}
+.tbl td:first-child i{background:var(--c);}
+@media(max-width:640px){.tbl td:nth-child(2)::before{content:"Combien";}.tbl td:nth-child(3)::before{content:"";margin:0;}}
+
+
+/* ===== Identité Team Trail 7C (maquette) ===== */
+:root{--paper:#f4f2ee;--card:#fff;--ink:#16302a;--ink2:#36463f;--muted:#68776f;--rule:#d8d4cb;--rule2:#e7e3db;
+  --accent:#c4552f;--accent-soft:#f4e4da;--tan:#c9a585;--band:#ebe7df;--forest:#16302a;--forest2:#21443b;
+  --z1:#3f7a88;--z2:#5a9572;--z3:#d08f45;--z4:#c0503b;
+  --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink2);font-family:var(--sans);font-size:16.5px;line-height:1.65;}
+.in{max-width:76rem;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px));}
+/* en-tête */
+.site{border-bottom:1px solid var(--rule);background:#f8f7f4;}
+.site .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);}
+.brand .mark{width:52px;height:52px;flex:none;}
+@media(max-width:700px){.brand .mark{width:44px;height:44px;}}
+.brand b{display:block;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em;line-height:1;}
+.brand b em{font-style:normal;color:var(--accent);}
+.brand small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.2em;color:var(--muted);margin-top:4px;}
+.site nav{display:flex;gap:28px;}
+.site nav a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;}
+.site nav a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent);}
+@media(max-width:700px){.site .in{flex-direction:column;align-items:flex-start;gap:6px;padding-block:14px 0;min-height:0;}
+  .site nav{gap:22px;}.site nav a{padding:8px 0 10px;}}
+/* héros */
+.hero{position:relative;overflow:hidden;padding:0;border:0;display:block;gap:0;}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:72px 64px;}
+.kick{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 22px;}
+.kick::before{content:"";width:34px;height:1.5px;background:var(--accent);flex:none;}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,7.4vw,5.1rem);line-height:.95;letter-spacing:-.05em;color:var(--ink);margin:0;}
+.hero h1 span{display:block;color:var(--accent);}
+.hero .lede{font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:1.6;color:var(--ink2);max-width:34em;margin:24px 0 0;}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px;}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:15px 22px;}
+.btn:hover{background:var(--forest2);}
+.meta{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.hero-art{justify-self:center;width:min(100%,380px);}
+.hero-grid-bg{position:absolute;inset:0 0 0 55%;background-image:linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);background-size:44px 44px;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%);}
+.hero .in>*{position:relative;}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding-block:44px 40px;}.hero-art,.hero-grid-bg{display:none;}}
+/* corps + sommaire */
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding-block:56px 40px;}
+.toc{display:block;border:0;background:none;position:sticky;top:24px;align-self:start;padding-right:8px;}
+.toc>p{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;}
+.toc nav{display:grid;gap:2px;}
+.toc nav a{display:block;font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:9px 12px;border-left:2px solid transparent;line-height:1.3;}
+.toc nav a:hover{color:var(--ink);}
+.toc nav a.on{color:var(--ink);font-weight:600;background:#e9ece8;border-left-color:var(--accent);}
+.toc .toc-foot{text-transform:none;letter-spacing:0;font-weight:400;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;line-height:1.5;color:var(--muted);}
+main{min-width:0;border-left:1px solid var(--rule);padding-left:56px;}
+@media(max-width:1099px){.body{grid-template-columns:minmax(0,1fr);gap:0;padding-block:8px 24px;}.toc{display:none;}main{border-left:0;padding-left:0;}}
+/* sections */
+section.sec{padding:0 0 76px;gap:24px;}
+section.sec+section.sec{padding-top:8px;}
+.sh{display:grid;gap:12px;margin-bottom:4px;}
+.sk{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0;}
+.sk b{font-weight:700;}
+.sk i{width:30px;height:1.5px;background:var(--rule);}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.85rem,4.6vw,2.85rem);line-height:1.04;letter-spacing:-.045em;color:var(--ink);margin:0;}
+section.sec.alt{background:none;box-shadow:none;clip-path:none;}
+@media(max-width:1099px){
+  section.sec{padding:52px 0 52px;}
+  section.sec+section.sec{padding-top:52px;}
+  section.sec:nth-of-type(even){background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);}
+}
+.lead,.sec>p.lead{font-size:16.5px;color:var(--ink2);max-width:42em;}
+.small{font-size:13.5px;color:var(--muted);}
+/* étiquettes et légendes */
+.label,.kicker,.cells .label,.k,.k2,.dl dt,.d-h .label,.figcap b{font-family:var(--sans)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase;}
+.figcap{display:flex;gap:12px;align-items:baseline;}
+.figcap b{color:var(--accent)!important;white-space:nowrap;}
+.figcap span{font-size:13.5px;color:var(--muted);}
+.plate{background:#fff;border:1px solid var(--rule);padding:24px;}
+@media(max-width:600px){.plate{padding:16px 14px;}}
+/* cartes */
+.cells,.multiples,.steps,.mito,.parts{gap:14px!important;border:0!important;background:none;}
+.cells>div,.multiples>div,.steps>div,.mito>div,.parts li{background:#fff!important;border:1px solid var(--rule2)!important;border-top:3px solid var(--ink)!important;padding:20px!important;}
+.cells .alert{background:#fbf3ee!important;border-top-color:var(--accent)!important;}
+.cells .label{color:var(--accent);}
+.cells .t,.multiples h3{font-family:var(--display)!important;font-weight:700!important;font-size:1.2rem!important;letter-spacing:-.02em;color:var(--ink);}
+.steps .n{font-family:var(--serif)!important;font-size:2rem!important;line-height:1;color:var(--accent)!important;letter-spacing:0!important;}
+.steps b{font-family:var(--display)!important;font-weight:700!important;font-size:1.15rem!important;letter-spacing:-.02em;color:var(--ink);}
+.ladder{gap:14px;border:0!important;}
+.ladder>div{border:1px solid var(--rule2)!important;border-top:4px solid var(--c)!important;background:#fff;padding:18px!important;}
+.ladder b{font-family:var(--display)!important;font-weight:700!important;letter-spacing:-.02em;color:var(--ink);}
+@media(max-width:600px){.cells>div,.multiples>div,.steps>div,.mito>div,.parts li{padding:16px 14px!important;}}
+.note{background:#e8eeeb;border-left:3px solid var(--ink);padding:16px 20px;}
+.note .label{color:var(--ink)!important;}
+.note p{color:#2c3d36;}
+/* voiture et labo */
+.parts li{border-top-width:1px!important;border-left:4px solid var(--pc)!important;}
+.parts b{font-family:var(--display)!important;font-weight:700!important;letter-spacing:-.02em;color:var(--ink);}
+.lab{border:1.5px solid var(--ink)!important;}
+.seg button[aria-pressed="true"]{background:var(--ink)!important;}
+.d-h h3{font-family:var(--display)!important;font-weight:800!important;letter-spacing:-.035em;color:var(--ink);}
+.zsel button[aria-pressed="true"]{background:var(--ink)!important;}
+.tbl{border-color:var(--rule)!important;}
+.tbl th{border-bottom-color:var(--ink)!important;}
+/* idées reçues, références */
+.myths{border-top:2px solid var(--ink)!important;}
+.myth q{font-family:var(--serif)!important;font-style:italic;color:var(--ink);}
+.myth .v{font-family:var(--sans)!important;font-weight:700;letter-spacing:.14em!important;}
+.refs{border-top:2px solid var(--ink)!important;}
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.4rem);color:var(--ink);line-height:1.45;margin:0;max-width:34em;}
+/* bloc final */
+.final{background:var(--forest);color:#fff;padding:34px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:8px;}
+.final .fl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tan);}
+.final .fq{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.3;margin:8px 0;}
+.final .fs{font-size:13.5px;color:#b8c7c0;}
+.final .f7{font-family:var(--serif);font-size:clamp(3rem,8vw,4.6rem);color:var(--tan);line-height:1;}
+@media(max-width:600px){.final{grid-template-columns:1fr;padding:26px 22px;}.final .f7{font-size:2.6rem;}}
+/* pied */
+.foot{border-top:1px solid var(--rule);background:#ecebe6;margin-top:24px;}
+.foot .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:26px;font-size:13px;color:var(--muted);}
+.foot b{color:var(--ink);font-weight:700;}
+.foot a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink);}
+
+
+/* frise + RPE */
+.rpe-plate{display:grid;gap:18px;}
+.rpe-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap;}
+.rpe-top .label{color:var(--muted)!important;margin:0;}
+.rpe-q{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,3vw,1.6rem);letter-spacing:-.035em;color:var(--ink);margin:4px 0 0;}
+.rpe-scale{color:var(--accent)!important;}
+.sp-band{position:relative;}
+.mk-wrap{position:absolute;top:0;bottom:0;left:7.5rem;right:0;pointer-events:none;z-index:2;}
+.sp-marks{margin-bottom:24px;}
+.mk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 1.5px #fff;transition:left .25s ease;}
+.mk b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font:700 12px/1 var(--sans);padding:4px 7px;white-space:nowrap;}
+.sp-row>div{transition:opacity .2s, background .2s;}
+.sp-row:not(.sp-band)>div.dim{opacity:.38;}
+.sp-row:not(.sp-band)>div.act{background:#f3f1ec;}
+.sp-band>div.dim{opacity:.45;}
+.rpe{display:grid;gap:10px;border-top:1px solid var(--rule2);padding-top:18px;}
+.rpe-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--ink2);}
+.rpe-n{font-weight:700;color:var(--accent);white-space:nowrap;}
+.rpe-n b{font-size:1.3rem;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer;--p:22%;--c:var(--z1);}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p),var(--rule) var(--p));}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--rule);}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--ink);margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--ink);}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.rpe-ticks{display:flex;justify-content:space-between;padding:0 7px;font-size:11px;font-weight:600;color:var(--muted);margin-top:-6px;}
+.rpe-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;background:#f1efea;border-left:4px solid var(--c);padding:16px 20px;align-items:start;}
+.rc-n b{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;color:var(--ink);letter-spacing:-.04em;}
+.rc-n span{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px;}
+.rc-z{margin:0;font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--c);letter-spacing:-.02em;}
+.rc-d{margin:2px 0 8px;font-size:15px;color:var(--ink2);}
+.rpe-card dl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;}
+.rpe-card dl div{display:flex;gap:6px;align-items:baseline;}
+.rpe-card dt{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.rpe-card dd{margin:0;font-size:14px;font-weight:600;color:var(--ink);}
+.rpe-what{background:var(--accent-soft);padding:14px 18px;}
+.rpe-what .label{color:var(--accent)!important;margin:0 0 4px;}
+.rpe-what p{margin:0;font-size:14.5px;color:#4a3a30;}
+@media(max-width:600px){.rpe-card{grid-template-columns:1fr;}.rpe-l{flex-direction:column;gap:2px;}}
+@media(max-width:760px){.mk-wrap{left:0;}}
+/* accordéon séances */
+.accs{border-top:2px solid var(--ink);}
+.acc{border-bottom:1px solid var(--rule);}
+.acc summary{list-style:none;display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto 32px;gap:14px;align-items:center;padding:20px 4px;cursor:pointer;}
+.acc summary::-webkit-details-marker{display:none;}
+.acc summary:hover{background:#efede8;}
+.an{font-size:12px;font-weight:600;color:var(--muted);}
+.at b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,2.6vw,1.4rem);letter-spacing:-.03em;color:var(--ink);line-height:1.15;}
+.az{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-top:3px;}
+.az::before{content:"";width:8px;height:8px;background:var(--c);}
+.avm{display:none;color:var(--accent);}
+.av{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+.ai{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);position:relative;justify-self:end;}
+.ai::before,.ai::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);}
+.ai::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s;}
+.acc[open] .ai{background:var(--ink);}
+.acc[open] .ai::before,.acc[open] .ai::after{background:#fff;}
+.acc[open] .ai::after{transform:translate(-50%,-50%) rotate(0deg);}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:20px 32px;padding:4px 4px 28px calc(2.6rem + 18px);}
+.ab .tx{display:grid;gap:12px;}
+.ab .tx p{margin:0;font-size:15.5px;}
+.ab .k{display:block;color:var(--accent);margin-bottom:2px;}
+.ab ul{margin:0;padding-left:1.1rem;display:grid;gap:3px;}
+.ab ul li::marker{color:var(--accent);}
+.ab-side{display:grid;gap:10px;align-content:start;}
+.ab .spec-t{border-top-color:var(--c)!important;}
+@media(max-width:760px){.acc summary{grid-template-columns:2rem minmax(0,1fr) 28px;gap:10px;padding:16px 2px;}.av{display:none;}.avm{display:inline;}.ab{grid-template-columns:1fr;padding:0 2px 22px;}}
+
+
+/* ===== guide carburant ===== */
+.lead a,.sec p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;}
+.cb-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.cb-cells>div{background:#fff;border:1px solid var(--rule2);border-top:3px solid var(--ink);padding:18px 16px;display:grid;gap:6px;align-content:start;}
+.cb-cells .t{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);line-height:1.2;}
+.cb-cells p{font-size:14.5px;color:var(--ink2);}
+.cb-day{background:var(--band,#ebe7df);padding:18px 20px;display:grid;gap:12px;}
+.cb-day ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.cb-day li{background:#fff;padding:12px 14px;display:grid;gap:2px;}
+.cb-day li b{font-family:var(--serif,Georgia,serif);font-size:1.5rem;font-weight:500;color:var(--accent);line-height:1.1;}
+.cb-day li span{font-size:13.5px;color:var(--ink2);}
+.cb-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.cb-steps>div{background:#fff;border:1px solid var(--rule2);border-top:3px solid var(--ink);padding:18px 16px;display:grid;gap:6px;align-content:start;}
+.cb-steps .n{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:1.6rem;color:var(--accent);line-height:1;}
+.cb-steps b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);}
+.cb-steps p{font-size:14.5px;color:var(--ink2);}
+.cb-dur{display:grid;gap:10px;}
+.cb-bar{display:flex;width:100%;border:1px solid var(--rule2);background:#fff;}
+.cb-bar>div{flex:var(--w) 1 0;min-width:0;border-top:6px solid var(--c);padding:10px 8px;display:grid;gap:2px;border-right:1px solid var(--rule2);}
+.cb-bar>div:last-child{border-right:0;}
+.cb-bar b{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.25;}
+.cb-bar span{font-family:var(--serif,Georgia,serif);font-size:1.15rem;color:var(--ink);line-height:1.2;}
+.cb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.cb-two>div{background:#fff;border:1px solid var(--rule2);padding:16px 18px;display:grid;gap:8px;align-content:start;}
+.cb-ok{border-top:3px solid var(--z2)!important;}.cb-no{border-top:3px solid var(--z4)!important;}
+.cb-ok .label{color:var(--z2);}.cb-no .label{color:var(--z4);}
+.cb-two ul{margin:0;padding-left:1.1rem;display:grid;gap:5px;font-size:14.5px;color:var(--ink2);}
+.alert{background:#fbf3ee;border-left:3px solid var(--accent);padding:14px 18px;display:grid;gap:4px;max-width:44em;}
+.alert .label{color:var(--accent);}
+.alert p{font-size:14.5px;color:var(--ink2);}
+.cb-proto{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:10px;}
+.cb-proto dl{margin:0;display:grid;gap:0;}
+.cb-proto dl>div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--rule);}
+.cb-proto dt{font-family:var(--display);font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.cb-proto dd{margin:0;font-size:14.5px;color:var(--ink2);}
+.cb-eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.cb-eq>div{background:#fff;border:1px solid var(--rule2);border-top:3px solid var(--c);padding:16px 18px;display:grid;gap:8px;align-content:start;}
+.cb-eq .label{color:var(--ink);font-weight:500;}
+.cb-eq ul{margin:0;padding-left:1.1rem;display:grid;gap:5px;font-size:14.5px;color:var(--ink2);}
+.cb-eq b{color:var(--ink);}
+.cb-supp{display:grid;border-top:2px solid var(--ink);}
+.cb-supp>div{display:grid;grid-template-columns:12rem 13rem minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.cb-supp b{font-family:var(--display);font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.cb-supp span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.cb-supp .ok span{color:var(--z2);}.cb-supp .mid span{color:var(--z3);}.cb-supp .med span{color:var(--z1);}.cb-supp .no span{color:var(--z4);}
+.cb-supp p{font-size:14.5px;color:var(--ink2);}
+
+.cb-ex{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:14px;}
+.cb-ex-intro{font-size:15.5px;color:var(--ink2);max-width:44em;}
+.cb-ex-intro b{color:var(--ink);}
+.cb-ex-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.cb-ex-sum>div{background:#fff;border:1px solid var(--rule2);padding:12px 14px;display:grid;gap:2px;}
+.cb-ex-sum small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.cb-ex-sum b{font-family:var(--serif,Georgia,serif);font-weight:500;font-size:1.5rem;color:var(--accent);line-height:1.1;}
+.cb-ex-sum>div:nth-child(3) b{color:var(--ink);}
+.cb-ex-t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--rule2);font-size:14.5px;}
+.cb-ex-t th{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--ink);}
+.cb-ex-t td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2);}
+.cb-ex-t td:first-child{font-weight:700;color:var(--ink);white-space:nowrap;}
+.cb-ex-t td:nth-child(3),.cb-ex-t td:nth-child(4),.cb-ex-t th:nth-child(3),.cb-ex-t th:nth-child(4){text-align:right;white-space:nowrap;}
+.cb-ex-t tr.run td{background:#fbf3ee;}
+.cb-ex-t tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700;color:var(--ink);}
+@media(max-width:700px){.cb-ex-sum{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .cb-ex-t thead{display:none;}.cb-ex-t,.cb-ex-t tbody,.cb-ex-t tr,.cb-ex-t td{display:block;width:100%;}
+ .cb-ex-t tr{padding:10px 12px;border-bottom:1px solid var(--rule);display:grid!important;grid-template-columns:auto auto minmax(0,1fr);gap:2px 14px;}
+ .cb-ex-t td{border:0;padding:0;text-align:left!important;min-width:0;}
+ .cb-ex-t td:first-child{grid-column:1/-1;white-space:normal;}
+ .cb-ex-t td:nth-child(2){grid-column:1/-1;}
+ .cb-ex-t td:nth-child(3){grid-column:1;}.cb-ex-t td:nth-child(4){grid-column:2;}
+ .cb-ex-t tr.tot td:nth-child(2){display:none;}
+ .cb-ex-t tr.run{background:#fbf3ee;} .cb-ex-t tr.run td{background:none;}
+ .cb-ex-t td:nth-child(3)::before{content:"glucides ";color:var(--muted);font-size:12px;}
+ .cb-ex-t td:nth-child(4)::before{content:"protéines ";color:var(--muted);font-size:12px;}
+ .cb-ex-t tr.tot{border-top:1.5px solid var(--ink);} .cb-ex-t tr.tot td{border:0;}}
+.cb-neg{border-top:2px solid var(--z4);padding-top:14px;display:grid;gap:10px;}
+.cb-neg .label{color:var(--z4);}
+.cb-neg dl{margin:0;display:grid;}
+.cb-neg dl>div{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--rule);}
+.cb-neg dt{font-family:var(--display);font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.cb-neg dd{margin:0;font-size:14.5px;color:var(--ink2);}
+@media(max-width:700px){.cb-neg dl>div{grid-template-columns:1fr;}}
+@media(max-width:900px){.cb-supp>div{grid-template-columns:1fr;gap:2px;}}
+@media(max-width:860px){.cb-cells,.cb-steps,.cb-eq,.cb-two{grid-template-columns:1fr;}.cb-day ul{grid-template-columns:1fr;}}
+@media(max-width:640px){.cb-bar{flex-direction:column;}.cb-bar>div{border-right:0;border-top:0;border-left:6px solid var(--c);border-bottom:1px solid var(--rule2);grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:9px 12px;}
+  .cb-bar>div:last-child{border-bottom:0;}.cb-proto dl>div{grid-template-columns:1fr;}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="0,84 18,46 30,62 52,22 74,60 84,48 100,84" fill="#9db8a5"/><polygon points="52,22 45,36 52,33 59,37" fill="#eef3ef"/><polygon points="31,64 39,64 33,90 25,90" fill="#8a6d3b"/><line x1="28.3" y1="74" x2="36.3" y2="74" stroke="#5e4826" stroke-width="1.5"/><line x1="26.3" y1="82" x2="34.3" y2="82" stroke="#5e4826" stroke-width="1.5"/><path d="M24.5,89 L33.5,89 L39,95 L39,98 L24.5,98 Z" fill="#3b2a18"/><polygon points="42,64 50,64 53,90 45,90" fill="#8a6d3b"/><line x1="43.4" y1="74" x2="51.4" y2="74" stroke="#5e4826" stroke-width="1.5"/><line x1="44.3" y1="82" x2="52.3" y2="82" stroke="#5e4826" stroke-width="1.5"/><path d="M44.5,89 L53.5,89 L59,95 L59,98 L44.5,98 Z" fill="#3b2a18"/><polygon points="53,64 61,64 58,90 50,90" fill="#8a6d3b"/><line x1="51.6" y1="74" x2="59.6" y2="74" stroke="#5e4826" stroke-width="1.5"/><line x1="50.7" y1="82" x2="58.7" y2="82" stroke="#5e4826" stroke-width="1.5"/><path d="M49.5,89 L58.5,89 L64,95 L64,98 L49.5,98 Z" fill="#3b2a18"/><polygon points="64,64 72,64 78,90 70,90" fill="#8a6d3b"/><line x1="66.7" y1="74" x2="74.7" y2="74" stroke="#5e4826" stroke-width="1.5"/><line x1="68.7" y1="82" x2="76.7" y2="82" stroke="#5e4826" stroke-width="1.5"/><path d="M69.5,89 L78.5,89 L84,95 L84,98 L69.5,98 Z" fill="#3b2a18"/><path d="M19,60 C19,22 81,22 81,60 Z" fill="#55693a"/><path d="M24,57 C24,33 38,25 49,25 C38,30 31,42 31,57 Z" fill="#fff" opacity=".16"/><path d="M46,59 L46,27 Q50,19.5 54,27 L54,59 Z" fill="#3b4a28"/><line x1="50" y1="24" x2="50" y2="58" stroke="#6f8450" stroke-width="1.2"/><path d="M12,61 Q50,74 88,61 L83,55.5 Q50,66 17,55.5 Z" fill="#3b4a28"/><path d="M17,55.5 Q50,66 83,55.5" fill="none" stroke="#7d9358" stroke-width="1.3"/><circle cx="23.5" cy="49" r="1.9" fill="#d9c46a"/><circle cx="76.5" cy="49" r="1.9" fill="#d9c46a"/><path d="M17,56 L14.5,68" stroke="#6b4a2a" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M83,56 L85.5,68" stroke="#6b4a2a" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="44" r="9.5" fill="#e9dca4" stroke="#9a7d1f" stroke-width="1.6"/><text x="50" y="48.3" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="13" fill="#3b4a28">7C</text></svg><span><b>TEAM TRAIL <em>7C</em></b><small>COURSE À PIED · TRAIL · ULTRA</small></span></a>
+  <nav aria-label="Navigation du site"><a href="../../">Accueil</a><a class="on" href="../">Ressources</a><a href="../../coaching/">Coaching</a></nav>
+</div></header>
+
+<section class="hero"><div class="hero-grid-bg"></div><div class="in">
+  <div>
+    <p class="kick">Le carburant du coureur · Nutrition</p>
+    <h1>Manger pour courir.<span>Manger pour progresser.</span></h1>
+    <p class="lede">Pourquoi manger, quand, quoi et combien, séance par séance. Et pourquoi, parfois, ne pas manger. Le lien direct avec ce que chaque séance construit dans le moteur.</p>
+    <div class="cta"><span class="meta">Lecture 14 min · 8 séances</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 320" width="320" height="320" role="presentation">
+  <circle cx="160" cy="160" r="122" fill="none" stroke="#e1ddd4" stroke-width="1"/>
+  <circle cx="160" cy="160" r="96" fill="none" stroke="var(--z1)" stroke-width="22" stroke-dasharray="190 413" transform="rotate(-90 160 160)"/>
+  <circle cx="160" cy="160" r="96" fill="none" stroke="var(--z3)" stroke-width="22" stroke-dasharray="190 413" stroke-dashoffset="-201" transform="rotate(-90 160 160)"/>
+  <circle cx="160" cy="160" r="96" fill="none" stroke="var(--z2)" stroke-width="22" stroke-dasharray="190 413" stroke-dashoffset="-402" transform="rotate(-90 160 160)"/>
+  <circle cx="160" cy="160" r="66" fill="var(--forest)"/>
+  <text x="160" y="156" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="30" fill="#f4f2ee">g / h</text>
+  <text x="160" y="182" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2" fill="#c9a585">CARBURANT</text>
+  <text x="262" y="96" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.5" fill="var(--muted)">AVANT</text>
+  <text x="250" y="262" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.5" fill="var(--muted)">PENDANT</text>
+  <text x="18" y="182" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.5" fill="var(--muted)">APRÈS</text>
+</svg></div>
+</div></section>
+
+
+<div class="in body">
+  <aside class="toc"><p>Dans ce dossier</p><nav aria-label="Sommaire"><a href="#pourquoi">Pourquoi manger</a><a href="#moments">Avant, pendant, après</a><a href="#seances">Séance par séance</a><a href="#jeun">Courir à jeun</a><a href="#quoi">Quoi manger</a><a href="#boire">Boire</a><a href="#complements">Les compléments</a><a href="#vrai-faux">Idées reçues</a></nav><p class="toc-foot">Team Trail 7C<br>Des repères pour comprendre, pas un régime.</p></aside>
+  <main id="contenu">
+<section class="sec" id="pourquoi">
+  <header class="sh"><p class="sk"><b>01</b><i></i>Le lien avec le moteur</p><h2>Pourquoi manger</h2></header>
+  <p class="quote">« La séance donne le signal. L'assiette fournit de quoi construire. »</p>
+  <p class="lead">Dans <a href="../moteur/">le moteur du coureur</a>, on a vu que le corps progresse <b>après</b> la séance, pendant la récupération. Manger sert à deux choses : avoir de quoi faire la séance, puis de quoi reconstruire en mieux.</p>
+  <div class="cb-cells">
+    <div><span class="label">Glucides</span><span class="t">Faire la séance</span><p>C'est le petit réservoir du moteur : de quoi tenir 1 h 30 à 2 h d'effort soutenu. Plus on va vite, plus on y puise. Réservoir vide, l'allure s'effondre.</p></div>
+    <div><span class="label">Protéines</span><span class="t">Reconstruire</span><p>Les fibres, les mitochondries, les enzymes sont faites de protéines. Après la séance, le corps les fabrique : il lui faut la matière première.</p></div>
+    <div><span class="label">Assez d'énergie</span><span class="t">Garder le chantier ouvert</span><p>Si on mange durablement trop peu pour ce qu'on dépense, le corps économise : hormones, os, immunité, fer. La progression s'arrête et le risque de blessure monte.</p></div>
+  </div>
+  <div class="note"><span class="label">Note scientifique</span><p>Les chercheurs résument l'idée par « fuel for the work required » : adapter les glucides à la séance qui vient. Les séances clés et les courses se font réservoir plein. Certaines séances faciles peuvent se faire avec peu de glucides, ce qui renforce le signal d'adaptation des mitochondries. On ne mange pas moins sur la journée : on mange au bon moment.</p></div>
+  <div class="cb-day">
+    <span class="label">Au quotidien · glucides sur toute la journée, selon l'entraînement du jour</span>
+    <ul>
+      <li><b>3 à 5 g/kg</b><span>semaine légère, faible volume</span></li>
+      <li><b>5 à 7 g/kg</b><span>environ 1 h d'entraînement par jour</span></li>
+      <li><b>6 à 10 g/kg</b><span>1 à 3 h par jour, en bloc chargé</span></li>
+    </ul>
+    <p class="small">Ce total compte tout ce qu'on mange dans la journée : repas, collations, mais aussi les glucides pris pendant la séance (gels, boisson) et la récupération. Un exemple détaillé, repas par repas, est plus bas (« Une journée type »). Protéines : 1,2 à 2 g/kg par jour, réparties en 3 ou 4 prises de 20 à 40 g. Ordres de grandeur : c'est la tendance sur la semaine qui compte, pas le gramme près.</p>
+  </div>
+</section>
+
+<section class="sec" id="moments">
+  <header class="sh"><p class="sk"><b>02</b><i></i>Les trois moments</p><h2>Avant, pendant, après</h2></header>
+  <div class="cb-steps">
+    <div><span class="n">Avant</span><b>Arriver chargé</b><p>Un vrai repas riche en glucides 2 à 4 h avant (1 à 4 g/kg). Ou, si le repas est loin, une collation d'environ 25 à 30 g de glucides dans l'heure qui précède.</p></div>
+    <div><span class="n">Pendant</span><b>Selon la durée</b><p>Rien d'indispensable sous l'heure. Au-delà, des glucides réguliers, par petites prises toutes les 15 à 20 min, et de l'eau à la soif.</p></div>
+    <div><span class="n">Après</span><b>Reconstruire</b><p>20 à 40 g de protéines (environ 0,3 g/kg) et des glucides. Si une autre séance arrive dans moins de 24 h, les glucides passent en priorité.</p></div>
+  </div>
+  <div class="cb-dur">
+    <span class="label">Pendant l'effort · glucides par heure selon la durée</span>
+    <div class="cb-bar">
+      <div style="--w:14;--c:#cfd6d2"><b>&lt; 45 min</b><span>rien</span></div>
+      <div style="--w:18;--c:var(--z1)"><b>45 min à 1 h 15</b><span>rien ou un peu</span></div>
+      <div style="--w:24;--c:var(--z2)"><b>1 h 15 à 2 h</b><span>environ 30 g/h</span></div>
+      <div style="--w:44;--c:var(--z3)"><b>Au-delà de 2 h</b><span>30 à 60 g/h</span></div>
+    </div>
+    <p class="small">Ces quantités se travaillent à l'entraînement : on monte progressivement, selon ce que son ventre tolère.</p>
+    <div class="note"><span class="label">Et le 90 g/h ?</span><p>Les recommandations générales montent jusqu'à 90 g/h (avec un mélange glucose et fructose) pour des efforts longs et rapides, surtout étudiés en vélo et sur marathon. En ultra, l'allure est plus basse et le ventre est la première limite : la position de l'ISSN pour l'ultra-trail retient 30 à 50 g/h de glucides, avec un peu de protéines, selon la tolérance de chacun. Dans une étude sur des coureurs d'endurance et d'ultra, à 90 g/h, plus d'un tiers digéraient mal les glucides.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="seances">
+  <header class="sh"><p class="sk"><b>03</b><i></i>Calé sur l'abécédaire</p><h2>Séance par séance</h2></header>
+  <p class="lead">Les mêmes séances que dans <a href="../abecedaire/">l'abécédaire</a>, dans le même ordre. Ouvre une séance pour voir quoi manger avant, pendant, après, et si elle peut se faire à jeun.</p>
+  <div class="accs">
+    <details class="acc" id="c-ef" style="--c:var(--z1)" open>
+      <summary><span class="an">01</span><span class="at"><b>EF</b><span class="az">Modéré<span class="avm"> · Léger</span></span></span><span class="av">Léger</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>Peu de besoins : à cette intensité, le moteur brûle surtout des graisses. C'est la séance la plus simple à alimenter, et la candidate naturelle au « à jeun ».</p>
+        <p><span class="k">En pratique</span>Repas habituels, rien de spécial avant. De l'eau à la soif. Au-delà d'1 h 15, une petite prise de glucides si la faim ou la baisse d'énergie se font sentir.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>rien de spécial</b></div><div><small>Pendant</small><b>eau à la soif</b></div><div><small>Après</small><b>repas normal</b></div><div><small>À jeun</small><b>oui, si ≤ 1 h et facile</b></div></div></div></div>
+    </details>
+    <details class="acc" id="c-sl" style="--c:var(--z1)">
+      <summary><span class="an">02</span><span class="at"><b>Sortie longue</b><span class="az">Modéré<span class="avm"> · S'entraîner à manger</span></span></span><span class="av">S'entraîner à manger</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>C'est la séance où l'on entraîne l'intestin : tester les produits, les quantités, le rythme des prises. Ce qui passe ici passera en course ; ce qui n'a jamais été testé n'a rien à faire le jour J.</p>
+        <p><span class="k">En pratique</span>Un vrai repas riche en glucides 2 à 3 h avant. Pendant : 30 à 60 g/h selon la durée et ce que le ventre tolère, en commençant tôt (dès 30 à 45 min) et par petites prises régulières. Après : glucides et 20 à 30 g de protéines dans l'heure, puis un vrai repas.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>repas 2 à 3 h avant</b></div><div><small>Pendant</small><b>30 à 60 g/h</b></div><div><small>Après</small><b>glucides + protéines</b></div><div><small>À jeun</small><b>non</b></div></div><span class="tag">La séance pour tester</span></div></div>
+    </details>
+    <details class="acc" id="c-seuil" style="--c:var(--z2)">
+      <summary><span class="an">03</span><span class="at"><b>Seuil</b><span class="az">Élevé, au SV2<span class="avm"> · Réservoir plein</span></span></span><span class="av">Réservoir plein</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>Séance clé, menée surtout aux glucides. Réservoir à moitié vide, on ne tient pas l'allure et la séance perd son intérêt.</p>
+        <p><span class="k">En pratique</span>Un repas 2 à 4 h avant, ou une collation de 25 à 30 g de glucides dans l'heure qui précède. Pendant : de l'eau ; au-delà d'1 h 15 de séance, environ 30 g/h. Après : glucides et protéines.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>repas ou collation</b></div><div><small>Pendant</small><b>eau ; 30 g/h si &gt; 1 h 15</b></div><div><small>Après</small><b>glucides + protéines</b></div><div><small>À jeun</small><b>non</b></div></div></div></div>
+    </details>
+    <details class="acc" id="c-fartlek" style="--c:var(--z3)">
+      <summary><span class="an">04</span><span class="at"><b>Fartlek</b><span class="az">Sévère<span class="avm"> · Réservoir plein</span></span></span><span class="av">Réservoir plein</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>Les accélérations puisent dans les glucides, même si la séance paraît ludique. On l'aborde nourri.</p>
+        <p><span class="k">En pratique</span>Comme le seuil : repas 2 à 4 h avant ou petite collation. Pendant : eau à la soif, rien d'autre sous l'heure. Après : glucides et protéines.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>repas ou collation</b></div><div><small>Pendant</small><b>eau à la soif</b></div><div><small>Après</small><b>glucides + protéines</b></div><div><small>À jeun</small><b>non</b></div></div></div></div>
+    </details>
+    <details class="acc" id="c-cotes" style="--c:var(--z3)">
+      <summary><span class="an">05</span><span class="at"><b>Côtes</b><span class="az">Sévère<span class="avm"> · Réservoir plein</span></span></span><span class="av">Réservoir plein</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>Effort intense et musculaire : il faut des glucides pour la qualité des répétitions, et des protéines après pour réparer les fibres très sollicitées.</p>
+        <p><span class="k">En pratique</span>Repas ou collation avant. Pendant : eau. Après : 20 à 30 g de protéines avec des glucides, dans l'heure.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>repas ou collation</b></div><div><small>Pendant</small><b>eau à la soif</b></div><div><small>Après</small><b>protéines + glucides</b></div><div><small>À jeun</small><b>non</b></div></div></div></div>
+    </details>
+    <details class="acc" id="c-vma" style="--c:var(--z4)">
+      <summary><span class="an">06</span><span class="at"><b>VMA</b><span class="az">Sévère à Max.<span class="avm"> · Réservoir plein</span></span></span><span class="av">Réservoir plein</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>La séance la plus exigeante en glucides. Jamais à jeun : la qualité des fractions en dépend.</p>
+        <p><span class="k">En pratique</span>Repas 2 à 4 h avant ou collation dans l'heure. Pendant : eau. Après : glucides et protéines. C'est aussi une bonne séance pour tester la caféine avant un test ou une course (voir les compléments).</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>repas ou collation</b></div><div><small>Pendant</small><b>eau à la soif</b></div><div><small>Après</small><b>glucides + protéines</b></div><div><small>À jeun</small><b>jamais</b></div></div></div></div>
+    </details>
+    <details class="acc" id="c-renfo" style="--c:var(--muted)">
+      <summary><span class="an">07</span><span class="at"><b>Renfo / pliométrie</b><span class="az">Complémentaire<span class="avm"> · Protéines</span></span></span><span class="av">Protéines</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>Peu de dépense en glucides, mais un vrai signal de construction musculaire. Ce qui compte, c'est la dose de protéines après.</p>
+        <p><span class="k">En pratique</span>Repas habituels. Après : 20 à 40 g de protéines (environ 0,3 g/kg). Pour la pliométrie, mieux vaut ne pas être à jeun : l'explosivité en pâtit.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>repas habituels</b></div><div><small>Pendant</small><b>eau</b></div><div><small>Après</small><b>20 à 40 g de protéines</b></div><div><small>À jeun</small><b>renfo léger : possible</b></div></div></div></div>
+    </details>
+    <details class="acc" id="c-velo" style="--c:var(--z1)">
+      <summary><span class="an">08</span><span class="at"><b>Vélo / cross</b><span class="az">Complémentaire<span class="avm"> · Selon la durée</span></span></span><span class="av">Selon la durée</span><span class="ai" aria-hidden="true"></span></summary>
+      <div class="ab"><div class="tx">
+        <p><span class="k">L'enjeu</span>Les mêmes règles que l'EF, mais les sorties durent souvent plus longtemps. Le vélo est aussi un bon terrain pour s'entraîner à manger : l'estomac est moins secoué qu'en course.</p>
+        <p><span class="k">En pratique</span>Jusqu'à 1 h facile : eau seulement, à jeun possible. Au-delà d'1 h 30 : 30 à 60 g/h, comme une sortie longue.</p>
+      </div>
+      <div class="ab-side"><div class="spec-t"><div><small>Avant</small><b>selon la durée</b></div><div><small>Pendant</small><b>eau, puis 30 à 60 g/h</b></div><div><small>Après</small><b>repas normal</b></div><div><small>À jeun</small><b>oui, si ≤ 1 h et facile</b></div></div></div></div>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="jeun">
+  <header class="sh"><p class="sk"><b>04</b><i></i>Quand ne pas manger</p><h2>Courir à jeun</h2></header>
+  <p class="lead">Courir le matin sans petit-déjeuner, réservoir de glucides un peu bas, renforce le signal d'adaptation des mitochondries. C'est un outil utile, à condition de le garder à sa place.</p>
+  <div class="cb-two">
+    <div class="cb-ok"><span class="label">Oui</span><ul><li>EF ou vélo facile, 1 h maximum</li><li>De l'eau, et de quoi manger dans la poche au cas où</li><li>Un vrai petit-déjeuner juste après</li><li>Une ou deux fois par semaine, pas plus au début</li></ul></div>
+    <div class="cb-no"><span class="label">Non</span><ul><li>Avant une séance clé : seuil, fartlek, côtes, VMA</li><li>Avant une sortie longue</li><li>Après une mauvaise nuit, en période de grosse fatigue ou de stress</li><li>Si l'objectif caché est de manger moins</li></ul></div>
+  </div>
+  <div class="alert"><span class="label">Attention</span><p>Le « à jeun » ne sert pas à perdre du poids. Manger trop peu de façon répétée freine la progression et expose à la fatigue chronique, aux blessures et aux problèmes de fer. Le total de la journée doit rester suffisant.</p></div>
+  <div class="cb-proto">
+    <span class="label">Pour info · d'autres protocoles existent</span>
+    <dl>
+      <div><dt>Train low</dt><dd>Faire certaines séances faciles avec peu de glucides disponibles (à jeun, deuxième séance de la journée sans recharger). C'est la famille dont fait partie le « à jeun ».</dd></div>
+      <div><dt>Sleep low</dt><dd>Séance intense le soir, dîner pauvre en glucides, puis séance facile à jeun le lendemain matin. Testé avec succès chez des triathlètes entraînés, sur 3 semaines, sans réduire les glucides de la journée.</dd></div>
+      <div><dt>Low carb</dt><dd>Manger peu de glucides en permanence. Le corps brûle davantage de graisses, mais il devient moins économique aux allures rapides. Plutôt déconseillé pour qui veut courir vite.</dd></div>
+      <div><dt>Gut training</dt><dd>Entraîner l'intestin à recevoir des glucides pendant l'effort, en répétant les prises à l'entraînement. Réduit les troubles digestifs en course. Indispensable pour l'ultra.</dd></div>
+      <div><dt>Recharge en glucides</dt><dd>Les 36 à 48 h avant une course de plus de 90 minutes, on mange beaucoup de glucides (de l'ordre de 10 g/kg par jour) pour remplir le réservoir au maximum.</dd></div>
+    </dl>
+    <p class="small">Ces protocoles se décident avec son coach : ils ont un intérêt précis, à un moment précis de la saison.</p>
+    <div class="alert"><span class="label">Santé</span><p>Low carb, train low, sleep low : avant de s'y lancer, en parler aussi à un professionnel de santé (médecin du sport, diététicien du sport). C'est indispensable en cas de fatigue inexpliquée, de troubles digestifs, de carence en fer, de règles irrégulières ou de rapport compliqué avec l'alimentation.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="quoi">
+  <header class="sh"><p class="sk"><b>05</b><i></i>Dans l'assiette et dans la poche</p><h2>Quoi manger</h2></header>
+  <p class="lead">Les grammes, c'est abstrait. Voici à quoi ils ressemblent. Ce sont des ordres de grandeur : les quantités exactes sont sur les étiquettes.</p>
+  <div class="cb-eq">
+    <div style="--c:var(--z3)"><span class="label">≈ 30 g de glucides</span><ul><li>1 grosse banane</li><li>1 gel énergétique (20 à 30 g selon la marque)</li><li>3 pâtes de fruits</li><li>40 g de raisins secs ou 4 abricots secs</li><li>500 ml de boisson d'effort à 6 %</li><li>2 tranches de pain d'épices</li></ul></div>
+    <div style="--c:var(--z1)"><span class="label">≈ 20 à 25 g de protéines</span><ul><li>3 à 4 œufs</li><li>100 g de poulet, de poisson ou de thon</li><li>250 g de fromage blanc ou de skyr</li><li>600 ml de lait</li><li>200 g de lentilles cuites + 1 yaourt</li><li>1 dose de poudre de protéines</li></ul></div>
+    <div style="--c:var(--z2)"><span class="label">Et aussi</span><ul><li><b>Sodium</b> : en effort long ou par forte chaleur, des aliments salés ou une boisson salée</li><li><b>Caféine</b> : 1 expresso ≈ 60 à 100 mg (voir les compléments)</li></ul></div>
+  </div>
+
+  <div class="cb-ex">
+    <span class="label">Une journée type · exemple chiffré</span>
+    <p class="cb-ex-intro">Coureur de <b>70 kg</b>, une sortie de <b>1 h 30</b> en endurance à 18 h. Objectif du jour : <b>6 g/kg de glucides</b>, soit environ <b>420 g</b>, et <b>1,6 g/kg de protéines</b>, soit environ <b>110 g</b>.</p>
+    <div class="cb-ex-sum">
+      <div><small>Glucides du jour</small><b>420 g</b></div>
+      <div><small>Pendant la séance</small><b>− 40 g</b></div>
+      <div><small>Reste à répartir</small><b>≈ 380 g</b></div>
+      <div><small>Protéines du jour</small><b>110 g</b></div>
+    </div>
+    <table class="cb-ex-t">
+      <thead><tr><th>Moment</th><th>Dans l'assiette</th><th>Glucides</th><th>Protéines</th></tr></thead>
+      <tbody>
+        <tr><td>Petit-déjeuner</td><td>80 g de flocons d'avoine, 250 ml de lait, 1 banane, 1 cuillère à soupe de miel</td><td>≈ 100 g</td><td>≈ 20 g</td></tr>
+        <tr><td>Déjeuner</td><td>300 g de pâtes cuites, 100 g de poulet, légumes, 50 g de pain, 1 pomme</td><td>≈ 130 g</td><td>≈ 50 g</td></tr>
+        <tr><td>Collation, 16 h</td><td>2 tranches de pain d'épices, 20 g de raisins secs</td><td>≈ 45 g</td><td>≈ 2 g</td></tr>
+        <tr class="run"><td>Pendant la séance</td><td>1 gel + 1 pâte de fruits, de l'eau à la soif</td><td>≈ 40 g</td><td>—</td></tr>
+        <tr><td>Dîner, récupération</td><td>300 g de riz cuit, 130 g de poisson, légumes, 1 yaourt nature, 1 compote</td><td>≈ 110 g</td><td>≈ 40 g</td></tr>
+        <tr class="tot"><td>Total</td><td></td><td>≈ 425 g</td><td>≈ 110 g</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Valeurs arrondies, à partir de compositions moyennes. Le même coureur un jour de repos descendrait vers 3 à 5 g/kg de glucides (environ 210 à 350 g) : surtout moins de féculents, les protéines restent à peu près les mêmes.</p>
+  </div>
+
+  <div class="cb-neg">
+    <span class="label">Ce qui freine · à limiter ou à éviter</span>
+    <dl>
+      <div><dt>L'alcool après l'effort</dt><dd>Il réduit la reconstruction des muscles après la séance, même quand on prend des protéines. Il prend souvent la place des glucides de récupération et dégrade le sommeil. Pas d'alcool dans les heures qui suivent une séance clé ou une course ; un verre au repas un jour calme n'est pas le problème.</dd></div>
+      <div><dt>Les anti-inflammatoires en course</dt><dd>Ibuprofène et autres anti-inflammatoires pendant un effort long abîment davantage les reins, déjà mis à l'épreuve en ultra. Pas d'automédication pendant l'effort : en parler à un médecin.</dd></div>
+      <div><dt>Trop de caféine</dt><dd>Au-delà de 9 mg/kg, les effets indésirables (tremblements, troubles digestifs, cœur qui s'emballe, nuit gâchée) l'emportent, sans gain de performance.</dd></div>
+      <div><dt>Gras, fibres et gros repas juste avant</dt><dd>Ils restent longtemps dans l'estomac : ballonnements et troubles digestifs pendant la séance.</dd></div>
+      <div><dt>Sauter le repas d'après</dt><dd>La reconstruction se fait dans les heures qui suivent : sans matière première, la séance rapporte moins.</dd></div>
+      <div><dt>La nouveauté le jour J</dt><dd>Aucun aliment, gel ou complément jamais testé à l'entraînement.</dd></div>
+    </dl>
+  </div>
+  <p class="small">Exemple : une sortie longue de 2 h 30 à 40 g/h, c'est environ 100 g de glucides, soit 3 à 4 « portions » de la colonne de gauche réparties sur la sortie.</p>
+</section>
+
+<section class="sec" id="boire">
+  <header class="sh"><p class="sk"><b>06</b><i></i>L'eau</p><h2>Boire</h2></header>
+  <div class="cb-cells">
+    <div><span class="label">La règle</span><span class="t">Boire à sa soif</span><p>C'est la stratégie la plus sûre avant, pendant et après l'effort. Pas besoin de boire « avant d'avoir soif ».</p></div>
+    <div><span class="label">Le piège</span><span class="t">Trop boire</span><p>Boire beaucoup plus que sa soif dilue le sodium du sang (hyponatrémie). Signes : prise de poids pendant la course, doigts gonflés, maux de tête, nausées, confusion. C'est une urgence.</p></div>
+    <div><span class="label">Effort long ou chaud</span><span class="t">Ajouter du sel</span><p>On transpire du sel. En ultra ou par forte chaleur, des aliments salés ou une boisson qui en contient aident à garder l'équilibre.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="complements">
+  <header class="sh"><p class="sk"><b>07</b><i></i>En bref</p><h2>Les compléments alimentaires</h2></header>
+  <p class="lead">L'assiette fait l'essentiel. Peu de compléments ont un effet prouvé sur la performance, et aucun ne compense une alimentation insuffisante ou un manque de sommeil. Tout complément se teste à l'entraînement, jamais pour la première fois en course.</p>
+  <div class="cb-supp">
+    <div class="ok"><b>Caféine</b><span>Effet prouvé</span><p>3 à 6 mg/kg environ 1 h avant l'effort (200 à 400 mg pour 70 kg). À éviter le soir : elle dégrade le sommeil.</p></div>
+    <div class="ok"><b>Nitrates</b><span>Effet prouvé, plus modeste</span><p>Jus de betterave concentré, 2 à 3 h avant. L'effet est plus net chez les coureurs moins entraînés.</p></div>
+    <div class="mid"><b>Créatine</b><span>Effet prouvé, surtout en force</span><p>Utile pour le renfo et les efforts courts. Elle fait prendre un peu de poids (eau) : intérêt limité pour l'ultra.</p></div>
+    <div class="med"><b>Fer, vitamine D</b><span>Seulement sur bilan</span><p>Uniquement si une prise de sang montre un manque, et sur avis médical. Le fer en excès est nocif.</p></div>
+    <div class="no"><b>Antioxydants à forte dose</b><span>À éviter autour des séances</span><p>Les vitamines C et E à forte dose peuvent freiner la fabrication de mitochondries. Les fruits et légumes, eux, ne posent aucun problème.</p></div>
+  </div>
+  <p class="small">Pour aller plus loin : le podcast « Courir mieux », épisode #318 avec Louise Deldicque (physiologiste, UC Louvain), fait le tri entre les compléments utiles et inutiles en endurance. Attention aussi au dopage involontaire : choisir des produits certifiés (label « AFNOR NF V94-001 » ou équivalent).</p>
+</section>
+
+<section class="sec" id="vrai-faux">
+  <header class="sh"><p class="sk"><b>08</b><i></i>Vrai ou faux</p><h2>Idées reçues</h2></header>
+  <div class="myths">
+    <div class="myth"><q>Il faut boire avant d'avoir soif.</q><span class="v">Faux</span><p>La soif est un bon guide. Boire au-delà ne protège ni des crampes ni du coup de chaleur, et expose à l'hyponatrémie.</p></div>
+    <div class="myth"><q>Pour une sortie d'une heure, il faut un gel.</q><span class="v">Faux</span><p>Sous l'heure, les réserves suffisent. Le gel devient utile quand l'effort dure ou que l'intensité est très haute.</p></div>
+    <div class="myth"><q>Courir à jeun fait progresser plus vite.</q><span class="v">Pas si simple</span><p>Sur une EF courte, ça renforce le signal d'adaptation. Sur une séance clé, ça la sabote. Et la journée doit rester assez nourrie.</p></div>
+    <div class="myth"><q>Les protéines, c'est pour les musclés.</q><span class="v">Faux</span><p>Le coureur aussi reconstruit des fibres et des mitochondries après chaque séance. Ses besoins sont plus élevés que ceux d'un sédentaire.</p></div>
+  </div>
+</section>
+
+<section class="sec refs" id="sources">
+  <span class="label">Références</span>
+  <ol>
+    <li>Thomas, Erdman &amp; Burke (2016), Med Sci Sports Exerc : prise de position ACSM / AND / DC, nutrition et performance (glucides par jour, avant et après l'effort, protéines).</li>
+    <li>Jeukendrup (2014), Sports Med : glucides pendant l'effort selon la durée, glucides à transporteurs multiples (glucose + fructose).</li>
+    <li>Tiller et al. (2019), J Int Soc Sports Nutr : position de l'ISSN sur la nutrition en ultra-marathon (30 à 50 g/h de glucides en course) ; Costa, Hoffman &amp; Stellingwerff (2019), Res Sports Med : nutrition en ultra-endurance, tolérance digestive ; équipe de R. Costa (2021), Front Physiol : à 90 g/h, 38 % des coureurs montrent des signes de mauvaise absorption des glucides.</li>
+    <li>Jeukendrup (2017), Sports Med : entraîner l'intestin ; Miall, Costa et al. (2018), Scand J Med Sci Sports : deux semaines d'entraînement de l'intestin réduisent les troubles digestifs.</li>
+    <li>Impey et al. (2018), Sports Med : « fuel for the work required », périodisation des glucides.</li>
+    <li>Marquet et al. (2016), Med Sci Sports Exerc : la stratégie « sleep low » chez des triathlètes entraînés.</li>
+    <li>Burke et al. (2017), J Physiol : régime pauvre en glucides et économie de course chez des marcheurs élites.</li>
+    <li>Jäger et al. (2017), J Int Soc Sports Nutr : protéines et exercice (ISSN).</li>
+    <li>Mountjoy et al. (2023), Br J Sports Med : consensus du CIO sur le déficit énergétique relatif dans le sport (REDs).</li>
+    <li>Hew-Butler et al. (2015), Clin J Sport Med : consensus sur l'hyponatrémie liée à l'effort.</li>
+    <li>Maughan et al. (2018), Br J Sports Med : consensus du CIO sur les compléments alimentaires ; Guest et al. (2021), J Int Soc Sports Nutr : caféine.</li>
+    <li>Paulsen et al. (2014), J Physiol : vitamines C et E à forte dose et adaptations à l'endurance.</li>
+    <li>Parr et al. (2014), PLoS One : l'alcool réduit la synthèse des protéines musculaires après l'effort, même avec des protéines ; Burke et al. (2003), J Appl Physiol : alcool et glycogène, effet surtout indirect.</li>
+    <li>Lipman et al. (2017), Emerg Med J : ibuprofène et atteinte rénale en ultra-marathon, essai randomisé.</li>
+  </ol>
+  <p class="small">Cette page donne des repères généraux, pas un plan alimentaire individuel. En cas de troubles digestifs répétés, de fatigue inexpliquée ou de question médicale, en parler à son coach et à un professionnel de santé.</p>
+</section>
+<aside class="final" aria-label="À retenir"><div><p class="fl">La règle du carburant</p><p class="fq">Manger selon la séance qui vient.</p><p class="fs">Réservoir plein pour les séances clés, léger pour l'endurance facile, et toujours de quoi reconstruire après.</p></div><div class="f7" aria-hidden="true">7C.</div></aside>
+
+  </main>
+</div>
+
+<footer class="foot"><div class="in"><span><b>TEAM TRAIL 7C</b> · Courir avec méthode, progresser avec plaisir.</span><a href="#">Retour en haut ↑</a></div></footer>
+<script>
+(function(){
+  var acc=[].slice.call(document.querySelectorAll('details.acc'));
+  acc.forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)return;
+    var top=d.getBoundingClientRect().top;
+    acc.forEach(function(o){if(o!==d&&o.open)o.open=false;});
+    var nt=d.getBoundingClientRect().top; if(Math.abs(nt-top)>1)window.scrollBy({top:nt-top,left:0,behavior:'instant'});
+  });});
+})();
+</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc nav a'));if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+})();
+</script>
+</body>
+</html>

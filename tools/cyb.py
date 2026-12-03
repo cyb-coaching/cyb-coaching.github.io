@@ -18,6 +18,7 @@ import templates as T
 N = 600000
 B64 = lambda x: base64.b64encode(x).decode(); UB = base64.b64decode
 RX = re.compile(r'(<script id="p" type="application/json">)(.*?)(</script>)', re.S)
+REFS = re.compile(r'<section class="sec refs"[^>]*>.*?</section>', re.S)
 def norm(c): return c.lower().replace(' ', '').replace('-', '').encode()
 def kdf(code, salt, n=N, l=32): return hashlib.pbkdf2_hmac('sha256', norm(code), salt, n, dklen=l)
 def slot_id(code, n=N): return kdf(code, b'cyb-id-v1', n, 8).hex()
@@ -120,6 +121,7 @@ def check():
         if f.startswith('src/') or f.endswith(('.png', '.jpg', '.svg', '.webp', '.ico')): continue
         t = open(f'{ROOT}/{f}', encoding='utf-8', errors='ignore').read()
         t = RX.sub('', t)
+        t = REFS.sub('', t)  # listes de références bibliographiques : un auteur peut porter le prénom d'un athlète
         for w in words:
             if w in t: print('FUITE', f, w[:3] + '…'); ok = False
     print('CONTRÔLE OK' if ok else 'CONTRÔLE EN ÉCHEC')
